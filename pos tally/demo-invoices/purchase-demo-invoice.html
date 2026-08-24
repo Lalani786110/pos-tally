@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Purchase Invoice INV-2025-001 (Corrected Demo)</title>
+<style>
+  :root { --ink: #1f2937; --muted: #6b7280; --line: #d1d5db; --accent: #1d4ed8; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+    color: var(--ink);
+    background: #f3f4f6;
+    padding: 32px 16px;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .sheet {
+    width: 210mm;
+    min-height: 297mm;
+    margin: 0 auto;
+    background: #fff;
+    padding: 14mm 14mm 10mm;
+    box-shadow: 0 4px 24px rgba(0,0,0,.12);
+  }
+  header { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2px solid var(--ink); padding-bottom: 12px; margin-bottom: 16px; }
+  .brand h1 { font-size: 22px; letter-spacing: .5px; }
+  .brand p { color: var(--muted); font-size: 11px; line-height: 1.5; }
+  .doc-label { text-align: right; }
+  .doc-label h2 { font-size: 18px; text-transform: uppercase; letter-spacing: 2px; }
+  .doc-label p { font-size: 11px; color: var(--muted); margin-top: 4px; }
+  .meta { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; font-size: 12px; margin-bottom: 16px; }
+  .meta b { font-weight: 600; }
+  table { width: 100%; border-collapse: collapse; font-size: 11.5px; margin-bottom: 12px; }
+  thead th { background: #e5e7eb; border: 1px solid var(--line); padding: 6px 5px; text-align: center; font-weight: 600; }
+  tbody td { border: 1px solid var(--line); padding: 6px 5px; text-align: center; }
+  tbody td.left { text-align: left; }
+  td.num, th.num { text-align: right; }
+  .summary { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; font-size: 12px; margin-top: 6px; }
+  .summary .block { border: 1px solid var(--line); border-radius: 6px; padding: 10px 12px; }
+  .summary .row { display: flex; justify-content: space-between; padding: 3px 0; }
+  .summary .grand { font-size: 15px; font-weight: 700; border-top: 2px solid var(--ink); margin-top: 6px; padding-top: 8px; }
+  .amount-in-words { font-size: 11px; color: var(--muted); margin-bottom: 10px; }
+  footer { font-size: 10px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 8px; margin-top: 20px; display: flex; justify-content: space-between; }
+  .demo-note { font-size: 10px; color: #b45309; background: #fef3c7; border: 1px solid #fcd34d; border-radius: 6px; padding: 6px 10px; margin-bottom: 14px; }
+  @media print {
+    body { background: #fff; padding: 0; }
+    .sheet { box-shadow: none; width: auto; min-height: 0; padding: 8mm 10mm; }
+  }
+</style>
+</head>
+<body>
+<div class="sheet">
+  <div class="demo-note">
+    Corrected demo purchase invoice — every printed line total equals Qty &times; Purchase Rate &minus; Discount + GST,
+    and the Grand Total equals the sum of the line totals (₹5,209.26). Print to PDF and scan to verify
+    "Printed Grand Total = Calculated Grand Total".
+  </div>
+
+  <header>
+    <div class="brand">
+      <h1>ABC PHARMACEUTICALS PVT LTD</h1>
+      <p>123 Main Street, Mumbai - 400001</p>
+      <p>GSTIN: 29ABCDE1234F1Z5 &nbsp;|&nbsp; Phone: +91 98765 43210</p>
+    </div>
+    <div class="doc-label">
+      <h2>Purchase Invoice</h2>
+      <p>Original for Recipient</p>
+    </div>
+  </header>
+
+  <div class="meta">
+    <div>
+      <b>Bill To</b><br />
+      XYZ Medical Store<br />
+      456 Market Road, Mumbai - 400002<br />
+      GSTIN: 27XYZME1234M1Z2
+    </div>
+    <div style="text-align:right">
+      <div><b>Invoice No:</b> INV-2025-001</div>
+      <div><b>Date:</b> 20/01/2025</div>
+      <div><b>Due Date:</b> 20/02/2025</div>
+    </div>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width:6%">S.No</th>
+        <th style="width:22%">Product Name</th>
+        <th style="width:10%">HSN</th>
+        <th style="width:9%">Batch</th>
+        <th style="width:8%">MFG</th>
+        <th style="width:8%">Expiry</th>
+        <th class="num" style="width:8%">MRP</th>
+        <th class="num" style="width:6%">Qty</th>
+        <th class="num" style="width:8%">Rate</th>
+        <th class="num" style="width:6%">Disc%</th>
+        <th class="num" style="width:6%">GST%</th>
+        <th class="num" style="width:11%">Amount</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>1</td>
+        <td class="left">Amoxicillin 500mg Cap</td>
+        <td>30041020</td>
+        <td>BATCH001</td>
+        <td>11/2024</td>
+        <td>10/2027</td>
+        <td class="num">27.00</td>
+        <td class="num">40</td>
+        <td class="num">24.00</td>
+        <td class="num">5%</td>
+        <td class="num">12%</td>
+        <td class="num">1,021.44</td>
+      </tr>
+      <tr>
+        <td>2</td>
+        <td class="left">Azithromycin 500mg Tab</td>
+        <td>30041020</td>
+        <td>BATCH002</td>
+        <td>12/2024</td>
+        <td>11/2027</td>
+        <td class="num">35.00</td>
+        <td class="num">36</td>
+        <td class="num">24.00</td>
+        <td class="num">&mdash;</td>
+        <td class="num">12%</td>
+        <td class="num">967.68</td>
+      </tr>
+      <tr>
+        <td>3</td>
+        <td class="left">Paracetamol 650mg Tab</td>
+        <td>30049099</td>
+        <td>BATCH003</td>
+        <td>01/2025</td>
+        <td>12/2027</td>
+        <td class="num">15.00</td>
+        <td class="num">100</td>
+        <td class="num">9.00</td>
+        <td class="num">2%</td>
+        <td class="num">12%</td>
+        <td class="num">987.84</td>
+      </tr>
+      <tr>
+        <td>4</td>
+        <td class="left">Pantoprazole 40mg Tab</td>
+        <td>30049099</td>
+        <td>BATCH004</td>
+        <td>01/2025</td>
+        <td>12/2027</td>
+        <td class="num">45.00</td>
+        <td class="num">30</td>
+        <td class="num">35.00</td>
+        <td class="num">5%</td>
+        <td class="num">12%</td>
+        <td class="num">1,117.20</td>
+      </tr>
+      <tr>
+        <td>5</td>
+        <td class="left">Cetirizine 10mg Tab</td>
+        <td>30049099</td>
+        <td>BATCH005</td>
+        <td>02/2025</td>
+        <td>01/2028</td>
+        <td class="num">15.00</td>
+        <td class="num">40</td>
+        <td class="num">12.00</td>
+        <td class="num">&mdash;</td>
+        <td class="num">12%</td>
+        <td class="num">537.60</td>
+      </tr>
+      <tr>
+        <td>6</td>
+        <td class="left">ORS Sachet 21g</td>
+        <td>30049099</td>
+        <td>BATCH006</td>
+        <td>02/2025</td>
+        <td>01/2028</td>
+        <td class="num">28.00</td>
+        <td class="num">25</td>
+        <td class="num">22.00</td>
+        <td class="num">&mdash;</td>
+        <td class="num">5%</td>
+        <td class="num">577.50</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="amount-in-words">Amount in words: Rupees Five Thousand Two Hundred Nine and Paise Twenty-Six Only</div>
+
+  <div class="summary">
+    <div>
+      <div class="block">
+        <div class="row"><span>Subtotal (Gross)</span><span>₹4,804.00</span></div>
+        <div class="row"><span>Discount</span><span>-₹118.50</span></div>
+        <div class="row"><span>Taxable Amount</span><span>₹4,685.50</span></div>
+        <div class="row"><span>CGST (6%)</span><span>₹248.13</span></div>
+        <div class="row"><span>SGST (6%)</span><span>₹248.13</span></div>
+        <div class="row"><span>CGST (2.5%)</span><span>₹13.75</span></div>
+        <div class="row"><span>SGST (2.5%)</span><span>₹13.75</span></div>
+        <div class="row"><span>Total GST</span><span>₹523.76</span></div>
+        <div class="row"><span>Round Off</span><span>₹0.00</span></div>
+        <div class="row grand"><span>Grand Total</span><span>₹5,209.26</span></div>
+      </div>
+    </div>
+    <div>
+      <div class="block" style="height:100%">
+        <div style="font-weight:600; margin-bottom:6px;">Terms &amp; Conditions</div>
+        <ol style="padding-left:16px; line-height:1.7;">
+          <li>Goods once sold will not be taken back.</li>
+          <li>Payment within 30 days from invoice date.</li>
+          <li>Subject to Mumbai jurisdiction.</li>
+        </ol>
+        <div style="margin-top:14px; text-align:right;">
+          <div>Authorized Signatory</div>
+          <div style="margin-top:22px;">For ABC Pharmaceuticals Pvt Ltd</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <span>This is a computer generated invoice.</span>
+    <span>INV-2025-001</span>
+  </footer>
+</div>
+</body>
+</html>
